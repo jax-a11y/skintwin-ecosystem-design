@@ -20,6 +20,7 @@ own copy at `.skintwin/manifest.json`.
 | `skintwin-integrations` (E-commerce & Booking Service) | [`jax-a11y/skintwin-integration-hub`](https://github.com/jax-a11y/skintwin-integration-hub) | Contains the `AmazingSalonApp9ragbot3` tree documented in the integration architecture |
 | `business-directory-template` / `bus-listing` | [`jax-a11y/skintwin-marketplaces-buyer-app`](https://github.com/jax-a11y/skintwin-marketplaces-buyer-app) (surface), [`jax-a11y/skin-zone`](https://github.com/jax-a11y/skin-zone) (design) | The directory/discovery role is served by the marketplace buyer app; skin-zone documents the marketplace platform |
 | `org-skin` (org management) | [`jax-a11y/bolt.ceo`](https://github.com/jax-a11y/bolt.ceo) | Nearest fit: JAX CEO orchestration/dev tooling; no direct successor exists |
+| `packages/design-system` (Dark Atlas theme) | [`rzonedevops/rzodesys`](https://github.com/rzonedevops/rzodesys) | The implemented design system is the RegimA Zone Design System (deep-navy theme), not Dark Atlas; consumers vendor its `dist/` CSS |
 
 ## Repositories with no design-era counterpart
 

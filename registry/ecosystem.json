@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "updated": "2026-07-12",
+  "version": "1.1.0",
+  "updated": "2026-12-14",
   "source": "jax-a11y/skintwin-ecosystem-design",
   "manifestSchema": "https://raw.githubusercontent.com/jax-a11y/skintwin-ecosystem-design/main/schemas/ecosystem-manifest.schema.json",
   "description": "Live registry of the SkinTwin-AI ecosystem. Maps every active repository to its architectural layer, role, contracts, and events. Each repo carries its own copy at .skintwin/manifest.json.",
@@ -129,6 +129,18 @@
         "*"
       ],
       "description": "Reusable workflow_call CI templates: ci-node, ci-python, ci-e2e, ci-contracts, ci-security, ci-container, ci-release"
+    },
+    {
+      "id": "design-system",
+      "type": "design-tokens",
+      "pathPrefix": "dist/",
+      "provider": "rzonedevops/rzodesys",
+      "consumers": [
+        "rzonedevops/regima-training-lms",
+        "rzonedevops/regima-train-nnllms",
+        "rzonedevops/regima-salon-suite"
+      ],
+      "description": "RegimA Zone Design System: brand tokens (dist/rzodesys-tokens.css) and full stylesheet (dist/rzodesys.css), vendored by consumers rather than installed"
     }
   ],
   "events": {
@@ -411,7 +423,8 @@
       ],
       "consumes": [
         "user-api",
-        "integration-api"
+        "integration-api",
+        "design-system"
       ],
       "events": {
         "publishes": [
@@ -438,7 +451,8 @@
       "designAlias": "regima-training-lms (nn->llm->lms variant)",
       "provides": [],
       "consumes": [
-        "lms-api"
+        "lms-api",
+        "design-system"
       ],
       "events": {
         "publishes": [],
@@ -517,7 +531,8 @@
       "provides": [],
       "consumes": [
         "integration-api",
-        "user-api"
+        "user-api",
+        "design-system"
       ],
       "events": {
         "publishes": [],
@@ -751,6 +766,26 @@
         "workflows": [
           "ci.yaml (typecheck + vitest)"
         ],
+        "usesReusable": false
+      },
+      "gatewayPrefix": null
+    },
+    {
+      "github": "rzonedevops/rzodesys",
+      "layer": "governance",
+      "role": "design-system",
+      "description": "RegimA Zone Design System: source of truth for the unified brand theme (deep-navy palette, Electric/Sky Blue accents, Montserrat + Open Sans), published as vendorable CSS in dist/ with a reference app and design project files.",
+      "designAlias": "packages/design-system (Dark Atlas)",
+      "provides": [
+        "design-system"
+      ],
+      "consumes": [],
+      "events": {
+        "publishes": [],
+        "subscribes": []
+      },
+      "ci": {
+        "workflows": [],
         "usesReusable": false
       },
       "gatewayPrefix": null

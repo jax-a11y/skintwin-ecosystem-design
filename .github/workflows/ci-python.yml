@@ -121,6 +121,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     needs: static-checks
+    env:
+      # Secrets cannot be read in a step-level `if`, so expose the token here
+      # and let the Codecov step test env.CODECOV_TOKEN instead.
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+
 
     steps:
       - name: Checkout code
@@ -177,7 +182,7 @@ jobs:
             tests/ || pytest -v
 
       - name: Upload coverage to Codecov
-        if: secrets.CODECOV_TOKEN != ''
+        if: env.CODECOV_TOKEN != ''
         uses: codecov/codecov-action@v4
         with:
           token: ${{ secrets.CODECOV_TOKEN }}

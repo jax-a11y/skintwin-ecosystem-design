@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "updated": "2026-12-14",
+  "version": "1.1.1",
+  "updated": "2026-12-24",
   "source": "jax-a11y/skintwin-ecosystem-design",
   "manifestSchema": "https://raw.githubusercontent.com/jax-a11y/skintwin-ecosystem-design/main/schemas/ecosystem-manifest.schema.json",
   "description": "Live registry of the SkinTwin-AI ecosystem. Maps every active repository to its architectural layer, role, contracts, and events. Each repo carries its own copy at .skintwin/manifest.json.",
@@ -25,7 +25,6 @@
       "provider": "rzonedevops/neuro-symbolic-core",
       "consumers": [
         "jax-a11y/skintwin-customer-portal",
-        "rzonedevops/regima-training-lms",
         "jax-a11y/skintwin-asi",
         "rzonedevops/regima-cognitive-dashboard"
       ],
@@ -41,7 +40,8 @@
         "jax-a11y/skintwin-customer-portal",
         "rzonedevops/regima-training-lms",
         "rzonedevops/regima-salon-suite",
-        "jax-a11y/skintwin-ordering-agent"
+        "jax-a11y/skintwin-ordering-agent",
+        "jax-a11y/skintwin-asi"
       ],
       "description": "Unified gateway to Wix/OpenCart/Shopify B2B: health, sync (appointments/clients/products), B2B companies"
     },
@@ -73,8 +73,7 @@
       "pathPrefix": "/api/erp/* (ERP federation domain)",
       "provider": "rzonedevops/skinsource-pro",
       "consumers": [
-        "jax-a11y/skintwin-workbench",
-        "jax-a11y/skintwin-asi"
+        "jax-a11y/skintwin-workbench"
       ],
       "description": "Ingredient sourcing, suppliers, RFQ procurement lifecycle \u2014 concrete procurement domain of the Federated ERP layer"
     },

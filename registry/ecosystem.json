@@ -40,7 +40,8 @@
         "jax-a11y/skintwin-customer-portal",
         "rzonedevops/regima-training-lms",
         "rzonedevops/regima-salon-suite",
-        "jax-a11y/skintwin-ordering-agent"
+        "jax-a11y/skintwin-ordering-agent",
+        "jax-a11y/skintwin-asi"
       ],
       "description": "Unified gateway to Wix/OpenCart/Shopify B2B: health, sync (appointments/clients/products), B2B companies"
     },
